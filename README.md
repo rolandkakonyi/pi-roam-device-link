@@ -1,5 +1,8 @@
 # Pi Roam Device Link
 
+[![CI](https://github.com/rolandkakonyi/pi-roam-device-link/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rolandkakonyi/pi-roam-device-link/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Sign in to [Pi Roam](https://github.com/earendil-works/pi/tree/main/apps/roam) **inside your Home Screen web app**. Scan the QR code on your computer, or paste a one-time link from a browser where you're already signed in.
 
 On iPhone, a Home Screen web app can have separate storage from Safari. Opening a sign-in link in Safari may leave the installed app signed out. This plugin adds two actions to Pi's signed-out screen so the link opens in the right window.
@@ -45,21 +48,17 @@ The server contributes a `signedOut` script through `PageHeadScripts`. It doesn'
 
 Both actions accept only the current origin's `/_pi-roam/sign-in/link/` device-link format. The plugin reconstructs that fixed path with the token in the URL fragment. It never follows an arbitrary scanned URL. Pi's own link page validates and redeems the token and stores the sign-in. The plugin does not persist links, tokens or images.
 
-Tested with Pi Roam 1.10.0. The plugin depends on Pi's signed-out heading and device-link format; changes to either may require an update.
+## Compatibility
 
-## Development
+- **Pi Roam:** the published 1.1.0 plugin was tested on Pi Roam 1.10.0. The development checks use Pi Roam 1.11.0. The plugin depends on Pi's signed-out heading and device-link format.
+- **iPhone:** both scan and paste were confirmed in a Home Screen web app. Scanning requires permission and a browser with camera support. Paste works without camera access.
+- **Automated coverage:** Chromium with synthetic video, not physical hardware. Other browsers and operating systems have not been independently verified here.
 
-The browser source is in `src/`. The generated script is committed so installation from Git requires no client build. Use a current Node.js with TypeScript support (Node 26 tested) and Pi Roam installed:
+## Contributing
 
-```sh
-npm install --ignore-scripts
-npx playwright install chromium
-npm run build
-npm run check
-npm test
-```
+See [Contributing](CONTRIBUTING.md) for clean setup, checks and release steps, [AGENTS.md](AGENTS.md) for coding-agent guidance, and the [changelog](CHANGELOG.md) for changes. The browser source lives in `src/`; the generated bundle is committed for installation from Git.
 
-The browser tests use synthetic QR codes, a simulated video stream and intercepted requests. No live Pi account, sign-in link or physical camera is required. Set `CHROMIUM` to use an existing Chromium executable.
+[Report security issues privately](SECURITY.md). Never post device links, QR codes or camera captures in issues or PRs.
 
 ## License
 

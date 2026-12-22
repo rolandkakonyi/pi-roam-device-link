@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/rolandkakonyi/pi-roam-device-link/security/advisories/new
+    about: Do not include live sign-in links, QR codes or tokens, even in a private report.
