@@ -1,0 +1,8 @@
+{
+  "$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+  "name": "rolandk.devicelink",
+  "version": "1.1.0",
+  "title": "Pi Roam Device Link",
+  "description": "Scan a QR code or paste a one-time device link to sign in without leaving the Pi Roam web app.",
+  "requires": ["pi.sign-in"]
+}

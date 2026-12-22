@@ -1,0 +1,20 @@
+{
+  "name": "pi-roam-device-link",
+  "private": true,
+  "type": "module",
+  "version": "1.1.0",
+  "license": "MIT",
+  "repository": "github:rolandkakonyi/pi-roam-device-link",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "pi-roam plugin check . && node scripts/build.mjs --check",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-roam": "1.11.0",
+    "@paulmillr/qr": "0.3.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.57.0"
+  },
+  "peerDependencies": { "@earendil-works/pi-roam": "^1.10.0" }
+}

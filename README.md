@@ -1,0 +1,66 @@
+# Pi Roam Device Link
+
+Sign in to [Pi Roam](https://github.com/earendil-works/pi/tree/main/apps/roam) **inside your Home Screen web app**. Scan the QR code on your computer, or paste a one-time link from a browser where you're already signed in.
+
+On iPhone, a Home Screen web app can have separate storage from Safari. Opening a sign-in link in Safari may leave the installed app signed out. This plugin adds two actions to Pi's signed-out screen so the link opens in the right window.
+
+<img src="assets/signed-out.png" width="390" alt="Pi Roam signed-out screen with Scan QR code and Paste sign-in link buttons.">
+
+## Install
+
+In **Plugins → Add plugin**, paste this source and confirm:
+
+```text
+git:github.com/rolandkakonyi/pi-roam-device-link
+```
+
+Or, with Pi Roam running:
+
+```sh
+pi-roam plugin install git:github.com/rolandkakonyi/pi-roam-device-link
+```
+
+Reload or fully close and reopen the Home Screen app. The plugin needs an **HTTPS** address for your Pi that your phone can reach, such as a Tailscale Serve address. It doesn't configure remote access. The address, including any non-default port, must match the one in Pi's device link. See **Public address** in Pi's settings. A Radius relay address is not a device-link address.
+
+## Sign in
+
+1. On a device where you're signed in, open **Your settings → Sign-ins and security → Sign in another device**.
+2. In the signed-out web app, choose one of the following:
+   - **Scan QR code** — allow the camera and center the QR code from your computer. Use the scanner inside the app, not the phone's Camera app.
+   - **Paste sign-in link** — copy the link without opening it, then paste it in the field. This also works when the signed-in browser is on the same phone.
+3. Tap **Sign in**. Pi handles the link and remembers the sign-in in this app.
+
+**Only use a code or link you generated yourself.** It signs the receiving browser in as the person who made it. Never share it, even in a screenshot or bug report. Pi's device links are single-use, expire after 10 minutes and are replaced when you make a new one.
+
+## If something goes wrong
+
+- **No buttons:** reopen the app at your Pi's HTTPS home page, not an expired link. Check that the plugin is enabled. The actions appear only when signed out.
+- **No scanner or camera denied:** allow camera access for the app or use paste. Try moving closer and keeping the whole QR code in view. Scanning times out after one minute.
+- **Link rejected:** use a fresh **Sign in another device** link, not an invite, owner link or a link for another hostname or port.
+- **Remove:** disable **Pi Roam Device Link** in Plugins and reload, or run `pi-roam plugin off rolandk.devicelink`.
+
+## How it works
+
+The server contributes a `signedOut` script through `PageHeadScripts`. It doesn't add an authentication endpoint or modify Pi's files. Camera access starts only on tap. A bundled QR decoder processes frames locally, without a CDN or upload. The scanner releases the camera on detection, cancellation, timeout or backgrounding. There is no clipboard API access.
+
+Both actions accept only the current origin's `/_pi-roam/sign-in/link/` device-link format. The plugin reconstructs that fixed path with the token in the URL fragment. It never follows an arbitrary scanned URL. Pi's own link page validates and redeems the token and stores the sign-in. The plugin does not persist links, tokens or images.
+
+Tested with Pi Roam 1.10.0. The plugin depends on Pi's signed-out heading and device-link format; changes to either may require an update.
+
+## Development
+
+The browser source is in `src/`. The generated script is committed so installation from Git requires no client build. Use a current Node.js with TypeScript support (Node 26 tested) and Pi Roam installed:
+
+```sh
+npm install --ignore-scripts
+npx playwright install chromium
+npm run build
+npm run check
+npm test
+```
+
+The browser tests use synthetic QR codes, a simulated video stream and intercepted requests. No live Pi account, sign-in link or physical camera is required. Set `CHROMIUM` to use an existing Chromium executable.
+
+## License
+
+[MIT](LICENSE). The bundled [@paulmillr/qr](https://github.com/paulmillr/qr) decoder is used under its [MIT license](LICENSE-QR).
