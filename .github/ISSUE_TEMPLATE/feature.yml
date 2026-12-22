@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an improvement to the sign-in experience.
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Do not share real links, QR codes, hostnames or camera frames.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Include the device and whether you use a browser or installed web app.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: Describe the desired behavior and any implications for permissions or privacy.
+    validations:
+      required: true

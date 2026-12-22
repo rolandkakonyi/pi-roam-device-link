@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a problem with the signed-out screen, scanning or pasting.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Never post QR codes, sign-in links, private hostnames, tokens, camera images or logs containing them. Use [private reporting](https://github.com/rolandkakonyi/pi-roam-device-link/security/advisories/new) for security issues.
+  - type: input
+    id: versions
+    attributes:
+      label: Pi Roam and Device Link versions
+      description: Include a plugin commit or version if known.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Phone OS, browser and launch mode
+      placeholder: iOS, Safari, launched from the Home Screen
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - Installation or missing buttons
+        - Camera permission or QR scanning
+        - Pasting a link
+        - After tapping Sign in
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected outcome and actual outcome
+      description: Use fictitious addresses only. If relevant, say whether the HTTPS host and port matched, without listing them.
+    validations:
+      required: true
