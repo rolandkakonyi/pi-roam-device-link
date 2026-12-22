@@ -1,5 +1,6 @@
 # Pi Roam Device Link
 
+[![CI](https://github.com/rolandkakonyi/pi-roam-device-link/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rolandkakonyi/pi-roam-device-link/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Sign in to [Pi Roam](https://github.com/earendil-works/pi/tree/main/apps/roam) **inside your Home Screen web app**. Scan the QR code on your computer, or paste a one-time link from a browser where you're already signed in.
