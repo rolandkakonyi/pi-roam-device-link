@@ -50,13 +50,13 @@ Both actions accept only the current origin's `/_pi-roam/sign-in/link/` device-l
 
 ## Compatibility
 
-- **Pi Roam:** the published 1.1.0 plugin was tested on Pi Roam 1.10.0. The development checks use Pi Roam 1.11.0. The plugin depends on Pi's signed-out heading and device-link format.
+- **Pi Roam:** the published 1.1.0 plugin was tested on Pi Roam 1.10.0. Version 1.1.1 is checked against Pi Roam 1.11.0. The plugin depends on Pi's signed-out heading and device-link format.
 - **iPhone:** both scan and paste were confirmed in a Home Screen web app. Scanning requires permission and a browser with camera support. Paste works without camera access.
 - **Automated coverage:** Chromium with synthetic video, not physical hardware. Other browsers and operating systems have not been independently verified here.
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for clean setup, checks and release steps, [AGENTS.md](AGENTS.md) for coding-agent guidance, and the [changelog](CHANGELOG.md) for changes. The browser source lives in `src/`; the generated bundle is committed for installation from Git.
+See [Contributing](https://github.com/rolandkakonyi/pi-roam-device-link/blob/main/CONTRIBUTING.md) for clean setup, checks and release steps, [AGENTS.md](https://github.com/rolandkakonyi/pi-roam-device-link/blob/main/AGENTS.md) for coding-agent guidance, and the [changelog](CHANGELOG.md) for changes. The browser source lives in `src/`; the generated bundle is committed for installation from Git.
 
 [Report security issues privately](SECURITY.md). Never post device links, QR codes or camera captures in issues or PRs.
 

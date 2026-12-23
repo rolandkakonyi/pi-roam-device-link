@@ -2,9 +2,31 @@
   "name": "pi-roam-device-link",
   "private": true,
   "type": "module",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "MIT",
-  "repository": "github:rolandkakonyi/pi-roam-device-link",
+  "description": "Scan a QR code or paste a one-time device link to sign in to the Pi Roam Home Screen web app.",
+  "keywords": [
+    "pi-roam",
+    "pi-roam-plugin",
+    "ios",
+    "pwa",
+    "qr-code"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rolandkakonyi/pi-roam-device-link.git"
+  },
+  "files": [
+    "plugin.json",
+    "plugin.ts",
+    "server.ts",
+    "signed-out.generated.ts",
+    "tsconfig.json",
+    "LICENSE-QR",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "assets/signed-out.png"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:bundle": "node scripts/build.mjs --check",
