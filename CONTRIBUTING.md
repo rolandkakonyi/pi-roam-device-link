@@ -1,10 +1,12 @@
 # Contributing
 
-For a bug or feature, use the [issue forms](https://github.com/rolandkakonyi/pi-roam-device-link/issues/new/choose). Report potential security issues [privately](SECURITY.md). Use placeholders instead of real addresses and synthetic links instead of live credentials.
+Small fixes and documentation improvements can go straight to a pull request. Discuss larger features, changes to the sign-in flow or architectural work with the maintainers first using the [issue forms](https://github.com/rolandkakonyi/pi-roam-device-link/issues/new/choose).
+
+Report vulnerabilities [privately](SECURITY.md), never in a public issue or PR. Use placeholders instead of real addresses and synthetic links instead of live credentials.
 
 ## First run
 
-Fork and clone the repository. Use Node.js **26.15.1** (`.node-version`) and npm. From the repository root:
+Fork and clone the repository. Use the Node.js version in [`.node-version`](.node-version) and npm. From the repository root:
 
 ```sh
 npm ci --ignore-scripts
@@ -16,10 +18,11 @@ On Linux, if browser system libraries are missing, use `npx playwright install -
 
 ## Making a change
 
-1. Create a branch from current `main`. Keep a change focused and include a regression test when behavior changes.
+1. Create a branch from current `main`. Make the smallest maintainable fix and leave unrelated refactors out. Include a regression test when behavior changes and update the documentation to match.
 2. Edit `src/signed-out.js` for the sign-in UI and validation, or `src/camera.js` for scanning. Run `npm run format` for Biome fixes and inspect its changes.
 3. Run `npm run build` after changing the browser source, bundler, decoder or license notice. Include `signed-out.generated.ts` with the source change. People installing from Git run this bundle without building it. Never paste a manual fix into it.
-4. Run `npm run verify` and review `git diff --check`. Open a PR with the outcome, any skipped checks and privacy implications. Do not include real QR codes or links. Resolve discussions and keep the branch current with `main`.
+4. Justify new dependencies and request only the permissions the feature needs. For example, scanning needs video, not audio.
+5. Run `npm run verify` and review `git diff --check`.
 
 ### Focused checks
 
@@ -35,6 +38,16 @@ On Linux, if browser system libraries are missing, use `npx playwright install -
 | `npm run verify`                                                      | Static and bundle checks followed by all browser tests       |
 
 CI runs `npm run check` before installing the browser and running `npm test`. It never regenerates files to hide a stale bundle. For UI changes, optional testing on your own Home Screen web app can catch platform differences. State the device, browser and result without sharing authentication material.
+
+## AI-assisted contributions
+
+AI assistance is welcome. Follow [AGENTS.md](AGENTS.md) and make sure you understand, review and test everything you submit. Leave out speculative changes and unreviewed output.
+
+## Submitting a pull request
+
+Use descriptive, imperative commit messages and keep each PR to one logical change. Explain the problem, the result, how you verified it and any skipped checks. For UI changes, show the result with a synthetic mockup or describe it if a screenshot would expose sign-in data. Never share sign-in page captures, real links, QR codes or camera frames.
+
+Address review feedback, resolve discussions, keep the branch current with `main` and make sure the CI `check` job passes. Contributions are licensed under the project's [MIT license](LICENSE). Preserve third-party notices, including the [QR decoder attribution](LICENSE-QR).
 
 ## Dependencies and releases
 
