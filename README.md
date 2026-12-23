@@ -52,7 +52,7 @@ Both actions accept only the current origin's `/_pi-roam/sign-in/link/` device-l
 
 ## Compatibility
 
-- **Pi Roam:** the published 1.1.0 plugin was tested on Pi Roam 1.10.0. Version 1.1.1 is checked against Pi Roam 1.11.0. The plugin depends on Pi's signed-out heading and device-link format.
+- **Pi Roam:** the published 1.1.0 plugin was tested on Pi Roam 1.10.0. Versions 1.1.1 and 1.1.2 were checked against Pi Roam 1.11.0. The plugin depends on Pi's signed-out heading and device-link format.
 - **iPhone:** both scan and paste were confirmed in a Home Screen web app. Scanning requires permission and a browser with camera support. Paste works without camera access.
 - **Automated coverage:** Chromium with synthetic video, not physical hardware. Other browsers and operating systems have not been independently verified here.
 

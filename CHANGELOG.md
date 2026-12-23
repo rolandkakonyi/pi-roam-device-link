@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.1.2]
+
+- Publish to npm from GitHub Actions with provenance linking the package to its source commit. The sign-in flow and camera behavior are unchanged.
+
 ## [1.1.1]
 
 - Add a clean-checkout workflow, CI, contribution and security reporting instructions.
