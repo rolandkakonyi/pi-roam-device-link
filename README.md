@@ -14,14 +14,16 @@ On iPhone, a Home Screen web app can have separate storage from Safari. Opening 
 In **Plugins → Add plugin**, paste this source and confirm:
 
 ```text
-git:github.com/rolandkakonyi/pi-roam-device-link
+npm:pi-roam-device-link
 ```
 
 Or, with Pi Roam running:
 
 ```sh
-pi-roam plugin install git:github.com/rolandkakonyi/pi-roam-device-link
+pi-roam plugin install npm:pi-roam-device-link
 ```
+
+The [npm package](https://www.npmjs.com/package/pi-roam-device-link) follows published releases. To follow the Git repository instead, use `git:github.com/rolandkakonyi/pi-roam-device-link` as the source. Choose one source, not both.
 
 Reload or fully close and reopen the Home Screen app. The plugin needs an **HTTPS** address for your Pi that your phone can reach, such as a Tailscale Serve address. It doesn't configure remote access. The address, including any non-default port, must match the one in Pi's device link. See **Public address** in Pi's settings. A Radius relay address is not a device-link address.
 
